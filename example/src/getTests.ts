@@ -1760,6 +1760,24 @@ export function getTests(
           .equals(13)
     ),
     createTest(
+      'Async callback invoked twice in one native call resolves both inner promises: callbackAsyncPromiseTwice(...)',
+      async () =>
+        (
+          await it(async () => {
+            let n = 0
+            const result = await testObject.callbackAsyncPromiseTwice(
+              async () => {
+                n += 1
+                return n
+              }
+            )
+            return result
+          })
+        )
+          .didNotThrow()
+          .equals(3 /* = 1 + 2 */)
+    ),
+    createTest(
       'Async callback can be awaited and returned on native side: callbackAsyncPromiseBuffer(...)',
       async () =>
         (

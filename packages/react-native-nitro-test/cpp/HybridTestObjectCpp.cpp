@@ -502,6 +502,15 @@ HybridTestObjectCpp::callbackAsyncPromise(const std::function<std::shared_ptr<Pr
   });
 }
 
+std::shared_ptr<Promise<double>> HybridTestObjectCpp::callbackAsyncPromiseTwice(
+    const std::function<std::shared_ptr<Promise<std::shared_ptr<Promise<double>>>>()>& callback) {
+  return Promise<double>::async([=]() {
+    double a = callback()->await().get()->await().get();
+    double b = callback()->await().get()->await().get();
+    return a + b;
+  });
+}
+
 std::shared_ptr<Promise<std::shared_ptr<ArrayBuffer>>> HybridTestObjectCpp::callbackAsyncPromiseBuffer(
     const std::function<std::shared_ptr<Promise<std::shared_ptr<Promise<std::shared_ptr<ArrayBuffer>>>>>()>& callback) {
   return Promise<std::shared_ptr<ArrayBuffer>>::async([=]() {

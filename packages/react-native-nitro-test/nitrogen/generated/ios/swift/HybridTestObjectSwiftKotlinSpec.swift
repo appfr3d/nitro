@@ -89,6 +89,7 @@ public protocol HybridTestObjectSwiftKotlinSpec_protocol: HybridObject {
   func callWithOptional(value: Double?, callback: @escaping (_ maybe: Double?) -> Void) throws -> Void
   func callSumUpNTimes(callback: @escaping () -> Promise<Double>, n: Double) throws -> Promise<Double>
   func callbackAsyncPromise(callback: @escaping () -> Promise<Promise<Double>>) throws -> Promise<Double>
+  func callbackAsyncPromiseTwice(callback: @escaping () -> Promise<Promise<Double>>) throws -> Promise<Double>
   func callbackAsyncPromiseBuffer(callback: @escaping () -> Promise<Promise<ArrayBuffer>>) throws -> Promise<ArrayBuffer>
   func getComplexCallback() throws -> (_ value: Double) -> Void
   func twoOptionalCallbacks(value: Double, first: ((_ value: Double) -> Void)?, second: ((_ value: String) -> Void)?) throws -> Void

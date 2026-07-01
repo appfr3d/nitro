@@ -241,6 +241,7 @@ interface SharedTestObjectProps {
   ): void
   callSumUpNTimes(callback: () => number, n: number): Promise<number>
   callbackAsyncPromise(callback: () => Promise<number>): Promise<number>
+  callbackAsyncPromiseTwice(callback: () => Promise<number>): Promise<number>
   callbackAsyncPromiseBuffer(
     callback: () => Promise<ArrayBuffer>
   ): Promise<ArrayBuffer>

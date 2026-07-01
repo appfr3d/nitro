@@ -138,6 +138,16 @@ class HybridTestObjectSwift: HybridTestObjectSwiftKotlinSpec {
     }
   }
 
+  func callbackAsyncPromiseTwice(callback: @escaping (() -> Promise<Promise<Double>>)) throws
+    -> Promise<Double>
+  {
+    return Promise.async {
+      let a = try await callback().await().await()
+      let b = try await callback().await().await()
+      return a + b
+    }
+  }
+
   func callbackAsyncPromiseBuffer(callback: @escaping (() -> Promise<Promise<ArrayBuffer>>)) throws
     -> Promise<ArrayBuffer>
   {

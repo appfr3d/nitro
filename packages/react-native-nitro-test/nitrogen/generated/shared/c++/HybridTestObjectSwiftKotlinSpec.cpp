@@ -108,6 +108,7 @@ namespace margelo::nitro::test {
       prototype.registerHybridMethod("callWithOptional", &HybridTestObjectSwiftKotlinSpec::callWithOptional);
       prototype.registerHybridMethod("callSumUpNTimes", &HybridTestObjectSwiftKotlinSpec::callSumUpNTimes);
       prototype.registerHybridMethod("callbackAsyncPromise", &HybridTestObjectSwiftKotlinSpec::callbackAsyncPromise);
+      prototype.registerHybridMethod("callbackAsyncPromiseTwice", &HybridTestObjectSwiftKotlinSpec::callbackAsyncPromiseTwice);
       prototype.registerHybridMethod("callbackAsyncPromiseBuffer", &HybridTestObjectSwiftKotlinSpec::callbackAsyncPromiseBuffer);
       prototype.registerHybridMethod("getComplexCallback", &HybridTestObjectSwiftKotlinSpec::getComplexCallback);
       prototype.registerHybridMethod("twoOptionalCallbacks", &HybridTestObjectSwiftKotlinSpec::twoOptionalCallbacks);

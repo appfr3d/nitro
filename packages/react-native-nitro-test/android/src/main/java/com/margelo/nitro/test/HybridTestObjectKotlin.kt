@@ -389,6 +389,14 @@ class HybridTestObjectKotlin : HybridTestObjectSwiftKotlinSpec() {
     }
   }
 
+  override fun callbackAsyncPromiseTwice(callback: () -> Promise<Promise<Double>>): Promise<Double> {
+    return Promise.async {
+      val a = callback().await().await()
+      val b = callback().await().await()
+      return@async a + b
+    }
+  }
+
   override fun callbackAsyncPromiseBuffer(callback: () -> Promise<Promise<ArrayBuffer>>): Promise<ArrayBuffer> {
     return Promise.async {
       val promise = callback().await()

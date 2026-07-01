@@ -427,6 +427,15 @@ abstract class HybridTestObjectSwiftKotlinSpec: HybridObject() {
     return __result
   }
   
+  abstract fun callbackAsyncPromiseTwice(callback: () -> Promise<Promise<Double>>): Promise<Double>
+  
+  @DoNotStrip
+  @Keep
+  private fun callbackAsyncPromiseTwice_cxx(callback: Func_std__shared_ptr_Promise_std__shared_ptr_Promise_double____): Promise<Double> {
+    val __result = callbackAsyncPromiseTwice(callback)
+    return __result
+  }
+  
   abstract fun callbackAsyncPromiseBuffer(callback: () -> Promise<Promise<ArrayBuffer>>): Promise<ArrayBuffer>
   
   @DoNotStrip

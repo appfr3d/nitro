@@ -116,6 +116,7 @@ namespace margelo::nitro::test {
       prototype.registerHybridMethod("callWithOptional", &HybridTestObjectCppSpec::callWithOptional);
       prototype.registerHybridMethod("callSumUpNTimes", &HybridTestObjectCppSpec::callSumUpNTimes);
       prototype.registerHybridMethod("callbackAsyncPromise", &HybridTestObjectCppSpec::callbackAsyncPromise);
+      prototype.registerHybridMethod("callbackAsyncPromiseTwice", &HybridTestObjectCppSpec::callbackAsyncPromiseTwice);
       prototype.registerHybridMethod("callbackAsyncPromiseBuffer", &HybridTestObjectCppSpec::callbackAsyncPromiseBuffer);
       prototype.registerHybridMethod("getComplexCallback", &HybridTestObjectCppSpec::getComplexCallback);
       prototype.registerHybridMethod("twoOptionalCallbacks", &HybridTestObjectCppSpec::twoOptionalCallbacks);
